@@ -82,6 +82,7 @@ _REGISTRY: dict[str, ProjectInfo] = {
         ProjectInfo("obs4mips", "obs4MIPs Controlled Vocabulary"),
         ProjectInfo("cordex-cmip6", "CORDEX-CMIP6 Controlled Vocabulary"),
         ProjectInfo("cordex-cmip5", "CORDEX-CMIP5 Controlled Vocabulary"),
+        ProjectInfo("cordex-cmip7-aft", "CORDEX-CMIP7-AFT Controlled Vocabulary"),
         ProjectInfo("emd", "EMD Controlled Vocabulary"),
     ]
 }

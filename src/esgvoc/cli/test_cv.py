@@ -52,6 +52,7 @@ _PROJECT_REPOS: dict[str, str] = {
     "obs4mips": "WCRP-ESMO/obs4MIPs_CVs",
     "cordex-cmip6": "WCRP-CORDEX/cordex-cmip6-cv",
     "cordex-cmip5": "WCRP-CORDEX/cordex-cmip5",
+    "cordex-cmip7-aft": "WCRP-CORDEX/cordex-cmip7-aft-cv",
     "emd": "WCRP-CMIP/Essential-Model-Documentation",
 }
 
