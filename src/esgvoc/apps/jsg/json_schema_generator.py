@@ -81,13 +81,16 @@ def _process_col_plain_terms(collection: PCollection, source_collection_key: str
     return property_key, sorted(property_values)  # type: ignore
 
 
-def _process_plain_term(term: PTerm, source_collection_key: str) -> tuple[str, str | list[str] | None]:
+def _process_plain_term(term: PTerm, source_collection_key: str) -> tuple[str, list[str] | None]:
     if source_collection_key in term.specs:
         property_value = term.specs[source_collection_key]
     else:
         raise EsgvocNotFoundError(
             f"missing key {source_collection_key} for term {term.id} in " + f"collection {term.collection.id}"
         )
+    # A JSON schema enum is always an array.
+    if property_value is not None and not isinstance(property_value, list):
+        property_value = [property_value]
     return "enum", property_value
 
 
@@ -234,10 +237,15 @@ class CatalogPropertiesJsonTranslator:
                 source_collection_key = DRS_SPECS_JSON_KEY
             else:
                 source_collection_key = catalog_property.source_collection_key
+            # An explicit key (e.g. description) is read from the terms as is,
+            # whatever their kind: pattern and composite terms only define
+            # their own value through regex and drs_name.
+            reads_term_key = source_collection_key not in (DRS_SPECS_JSON_KEY, PATTERN_JSON_KEY)
 
             if catalog_property.source_collection_term is None:
                 collection = self.collections[catalog_property.source_collection]
-                match collection.term_kind:
+                term_kind = TermKind.PLAIN if reads_term_key else collection.term_kind
+                match term_kind:
                     case TermKind.PLAIN:
                         property_key, property_value = _process_col_plain_terms(
                             collection=collection, source_collection_key=source_collection_key
@@ -250,7 +258,7 @@ class CatalogPropertiesJsonTranslator:
                     case TermKind.PATTERN:
                         property_key, property_value = _process_col_pattern_terms(collection)
                     case _:
-                        msg = f"unsupported term kind '{collection.term_kind}'"
+                        msg = f"unsupported term kind '{term_kind}'"
                         raise EsgvocNotImplementedError(msg)
             else:
                 pterm_found = projects._get_term_in_collection(
@@ -263,7 +271,8 @@ class CatalogPropertiesJsonTranslator:
                         f"term '{catalog_property.source_collection_term}' is not "
                         + f"found in collection '{catalog_property.source_collection}'"
                     )
-                match pterm_found.kind:
+                term_kind = TermKind.PLAIN if reads_term_key else pterm_found.kind
+                match term_kind:
                     case TermKind.PLAIN:
                         property_key, property_value = _process_plain_term(
                             term=pterm_found, source_collection_key=source_collection_key
@@ -276,7 +285,7 @@ class CatalogPropertiesJsonTranslator:
                     case TermKind.PATTERN:
                         property_key, property_value = _process_pattern_term(term=pterm_found)
                     case _:
-                        msg = f"unsupported term kind '{pterm_found.kind}'"
+                        msg = f"unsupported term kind '{term_kind}'"
                         raise EsgvocNotImplementedError(msg)
         return property_key, property_value
 
