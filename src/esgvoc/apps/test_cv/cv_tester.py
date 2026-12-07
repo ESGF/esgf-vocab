@@ -57,6 +57,7 @@ def detect_project_name() -> str:
         "input4mips": ["input4mips", "input4mip"],
         "cmip6": ["cmip6"],
         "cmip6plus": ["cmip6plus", "cmip6+"],
+        "cordex-cmip7-aft": ["cordex-cmip7-aft", "cordexcmip7aft"],
         "cordex-cmip6": ["cordex-cmip6", "cordex", "cordexcmip6"],
     }
 
