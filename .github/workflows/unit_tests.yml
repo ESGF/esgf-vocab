@@ -66,6 +66,7 @@ jobs:
           - obs4ref
           - cordex-cmip6
           - cordex-cmip5
+          - cordex-cmip7-aft
           - emd
     steps:
       - name: Checkout
