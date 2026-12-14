@@ -4,6 +4,16 @@ from esgvoc.api.data_descriptors.data_descriptor import PlainTermDataDescriptor
 
 
 class Table(PlainTermDataDescriptor):
+    """
+    Table to which a variable belongs
+
+    Examples: "Amon", "Omon", "day", "6hrPlev"
+
+    Variables of a data request are grouped into tables
+    (also known as MIP tables or CMOR tables), mostly by realm and frequency.
+    Each table lists the variables it contains.
+    """
+
     product: str | None
     table_date: str | None
     variable_entry: list[str] = Field(default_factory=list)
