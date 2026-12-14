@@ -1,3 +1,3 @@
 import esgvoc.core.logging_handler  # noqa
 
-__version__ = "7.4.1"
+__version__ = "7.4.2"
