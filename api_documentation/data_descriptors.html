@@ -1537,6 +1537,7 @@ of the schemas for these two classes.</p>
 <span class="w">      </span><span class="p">},</span>
 <span class="w">      </span><span class="nt">"ComponentType"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">         </span><span class="nt">"additionalProperties"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">         </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Type of a model component (EMD v1.0 Section 7.1)\n\nExamples: \"atmosphere\", \"ocean\", \"sea_ice\", \"land_surface\", \"AOGCM\"\n\nIdentifies the part of the Earth system (or the kind of model)\nthat a model component represents."</span><span class="p">,</span>
 <span class="w">         </span><span class="nt">"properties"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">            </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">               </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Id"</span><span class="p">,</span>
@@ -2227,9 +2228,13 @@ of the schemas for these two classes.</p>
 <dt class="sig sig-object py" id="esgvoc.api.data_descriptors.Archive">
 <em class="property"><span class="pre">Pydantic</span> <span class="pre">model</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">esgvoc.api.data_descriptors.</span></span><span class="sig-name descname"><span class="pre">Archive</span></span><a class="reference external" href="https://github.com/ESGF/esgf-vocab/tree/main/src/esgvoc/api/data_descriptors/archive.py"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#esgvoc.api.data_descriptors.Archive" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <a class="reference internal" href="#esgvoc.api.data_descriptors.data_descriptor.PlainTermDataDescriptor" title="esgvoc.api.data_descriptors.data_descriptor.PlainTermDataDescriptor"><code class="xref py py-class docutils literal notranslate"><span class="pre">PlainTermDataDescriptor</span></code></a></p>
+<p>Archive to which the dataset belongs</p>
+<p>Examples: “WCRP”</p>
+<p>“WCRP” stands for World Climate Research Programme (WCRP) hosted input and output.</p>
 <p><details  class="autodoc_pydantic_collapsable_json">
 <summary>Show JSON schema</summary><div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">   </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Archive"</span><span class="p">,</span>
+<span class="w">   </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Archive to which the dataset belongs\n\nExamples: \"WCRP\"\n\n\"WCRP\" stands for World Climate Research Programme (WCRP) hosted input and output."</span><span class="p">,</span>
 <span class="w">   </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"object"</span><span class="p">,</span>
 <span class="w">   </span><span class="nt">"properties"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">      </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
@@ -2524,9 +2529,15 @@ Thuburn et al. (2009)).</p>
 <dt class="sig sig-object py" id="esgvoc.api.data_descriptors.AuxUncertaintyId">
 <em class="property"><span class="pre">Pydantic</span> <span class="pre">model</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">esgvoc.api.data_descriptors.</span></span><span class="sig-name descname"><span class="pre">AuxUncertaintyId</span></span><a class="reference external" href="https://github.com/ESGF/esgf-vocab/tree/main/src/esgvoc/api/data_descriptors/aux_uncertainty_id.py"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#esgvoc.api.data_descriptors.AuxUncertaintyId" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <a class="reference internal" href="#esgvoc.api.data_descriptors.data_descriptor.PlainTermDataDescriptor" title="esgvoc.api.data_descriptors.data_descriptor.PlainTermDataDescriptor"><code class="xref py py-class docutils literal notranslate"><span class="pre">PlainTermDataDescriptor</span></code></a></p>
+<p>Kind of auxiliary uncertainty information provided with the dataset</p>
+<p>Examples: “sd”, “stderr”, “lbnd”, “ubnd”, “nobs”</p>
+<p>Identifies the uncertainty measure (e.g. standard deviation, standard error,
+lower or upper bound, number of observations) stored in auxiliary files.
+Only relevant when <a class="reference internal" href="#esgvoc.api.data_descriptors.HasAuxUnc" title="esgvoc.api.data_descriptors.HasAuxUnc"><code class="xref py py-class docutils literal notranslate"><span class="pre">HasAuxUnc</span></code></a> is “TRUE”.</p>
 <p><details  class="autodoc_pydantic_collapsable_json">
 <summary>Show JSON schema</summary><div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">   </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"AuxUncertaintyId"</span><span class="p">,</span>
+<span class="w">   </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Kind of auxiliary uncertainty information provided with the dataset\n\nExamples: \"sd\", \"stderr\", \"lbnd\", \"ubnd\", \"nobs\"\n\nIdentifies the uncertainty measure (e.g. standard deviation, standard error,\nlower or upper bound, number of observations) stored in auxiliary files.\nOnly relevant when :py:class:`HasAuxUnc` is \"TRUE\"."</span><span class="p">,</span>
 <span class="w">   </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"object"</span><span class="p">,</span>
 <span class="w">   </span><span class="nt">"properties"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">      </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
@@ -2910,9 +2921,13 @@ and area masking of the variable.</p>
 <dt class="sig sig-object py" id="esgvoc.api.data_descriptors.Calendar">
 <em class="property"><span class="pre">Pydantic</span> <span class="pre">model</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">esgvoc.api.data_descriptors.</span></span><span class="sig-name descname"><span class="pre">Calendar</span></span><a class="reference external" href="https://github.com/ESGF/esgf-vocab/tree/main/src/esgvoc/api/data_descriptors/EMD_models/calendar.py"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#esgvoc.api.data_descriptors.Calendar" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <a class="reference internal" href="#esgvoc.api.data_descriptors.data_descriptor.PlainTermDataDescriptor" title="esgvoc.api.data_descriptors.data_descriptor.PlainTermDataDescriptor"><code class="xref py py-class docutils literal notranslate"><span class="pre">PlainTermDataDescriptor</span></code></a></p>
+<p>Calendar defining which dates are permitted (EMD v1.0 Section 7.2)</p>
+<p>Examples: “standard”, “proleptic_gregorian”, “noleap”, “360_day”</p>
+<p>The calendars are the ones defined by the CF conventions.</p>
 <p><details  class="autodoc_pydantic_collapsable_json">
 <summary>Show JSON schema</summary><div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">   </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Calendar"</span><span class="p">,</span>
+<span class="w">   </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Calendar defining which dates are permitted (EMD v1.0 Section 7.2)\n\nExamples: \"standard\", \"proleptic_gregorian\", \"noleap\", \"360_day\"\n\nThe calendars are the ones defined by the CF conventions."</span><span class="p">,</span>
 <span class="w">   </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"object"</span><span class="p">,</span>
 <span class="w">   </span><span class="nt">"properties"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">      </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
@@ -3081,9 +3096,13 @@ cells of a horizontal subgrid.</p>
 <dt class="sig sig-object py" id="esgvoc.api.data_descriptors.CitationUrl">
 <em class="property"><span class="pre">Pydantic</span> <span class="pre">model</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">esgvoc.api.data_descriptors.</span></span><span class="sig-name descname"><span class="pre">CitationUrl</span></span><a class="reference external" href="https://github.com/ESGF/esgf-vocab/tree/main/src/esgvoc/api/data_descriptors/citation_url.py"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#esgvoc.api.data_descriptors.CitationUrl" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <a class="reference internal" href="#esgvoc.api.data_descriptors.data_descriptor.PatternTermDataDescriptor" title="esgvoc.api.data_descriptors.data_descriptor.PatternTermDataDescriptor"><code class="xref py py-class docutils literal notranslate"><span class="pre">PatternTermDataDescriptor</span></code></a></p>
+<p>URL of the citation page of the dataset</p>
+<p>Examples: “<a class="reference external" href="http://cera-www.dkrz.de/WDCC/meta/CMIP6/CMIP6.CMIP.IPSL.IPSL-CM6A-LR.historical">http://cera-www.dkrz.de/WDCC/meta/CMIP6/CMIP6.CMIP.IPSL.IPSL-CM6A-LR.historical</a>”</p>
+<p>Defined by a regular expression.</p>
 <p><details  class="autodoc_pydantic_collapsable_json">
 <summary>Show JSON schema</summary><div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">   </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"CitationUrl"</span><span class="p">,</span>
+<span class="w">   </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"URL of the citation page of the dataset\n\nExamples: \"http://cera-www.dkrz.de/WDCC/meta/CMIP6/CMIP6.CMIP.IPSL.IPSL-CM6A-LR.historical\"\n\nDefined by a regular expression."</span><span class="p">,</span>
 <span class="w">   </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"object"</span><span class="p">,</span>
 <span class="w">   </span><span class="nt">"properties"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">      </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
@@ -3165,9 +3184,14 @@ cells of a horizontal subgrid.</p>
 <dt class="sig sig-object py" id="esgvoc.api.data_descriptors.ComponentType">
 <em class="property"><span class="pre">Pydantic</span> <span class="pre">model</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">esgvoc.api.data_descriptors.</span></span><span class="sig-name descname"><span class="pre">ComponentType</span></span><a class="reference external" href="https://github.com/ESGF/esgf-vocab/tree/main/src/esgvoc/api/data_descriptors/EMD_models/component_type.py"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#esgvoc.api.data_descriptors.ComponentType" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <a class="reference internal" href="#esgvoc.api.data_descriptors.data_descriptor.PlainTermDataDescriptor" title="esgvoc.api.data_descriptors.data_descriptor.PlainTermDataDescriptor"><code class="xref py py-class docutils literal notranslate"><span class="pre">PlainTermDataDescriptor</span></code></a></p>
+<p>Type of a model component (EMD v1.0 Section 7.1)</p>
+<p>Examples: “atmosphere”, “ocean”, “sea_ice”, “land_surface”, “AOGCM”</p>
+<p>Identifies the part of the Earth system (or the kind of model)
+that a model component represents.</p>
 <p><details  class="autodoc_pydantic_collapsable_json">
 <summary>Show JSON schema</summary><div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">   </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ComponentType"</span><span class="p">,</span>
+<span class="w">   </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Type of a model component (EMD v1.0 Section 7.1)\n\nExamples: \"atmosphere\", \"ocean\", \"sea_ice\", \"land_surface\", \"AOGCM\"\n\nIdentifies the part of the Earth system (or the kind of model)\nthat a model component represents."</span><span class="p">,</span>
 <span class="w">   </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"object"</span><span class="p">,</span>
 <span class="w">   </span><span class="nt">"properties"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">      </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
@@ -3386,9 +3410,12 @@ cells of a horizontal subgrid.</p>
 <dt class="sig sig-object py" id="esgvoc.api.data_descriptors.Contact">
 <em class="property"><span class="pre">Pydantic</span> <span class="pre">model</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">esgvoc.api.data_descriptors.</span></span><span class="sig-name descname"><span class="pre">Contact</span></span><a class="reference external" href="https://github.com/ESGF/esgf-vocab/tree/main/src/esgvoc/api/data_descriptors/contact.py"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#esgvoc.api.data_descriptors.Contact" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <a class="reference internal" href="#esgvoc.api.data_descriptors.data_descriptor.PatternTermDataDescriptor" title="esgvoc.api.data_descriptors.data_descriptor.PatternTermDataDescriptor"><code class="xref py py-class docutils literal notranslate"><span class="pre">PatternTermDataDescriptor</span></code></a></p>
+<p>Contact information of the person or organisation responsible for the dataset</p>
+<p>Free text (e.g. a name and an email address).</p>
 <p><details  class="autodoc_pydantic_collapsable_json">
 <summary>Show JSON schema</summary><div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">   </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Contact"</span><span class="p">,</span>
+<span class="w">   </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Contact information of the person or organisation responsible for the dataset\n\nFree text (e.g. a name and an email address)."</span><span class="p">,</span>
 <span class="w">   </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"object"</span><span class="p">,</span>
 <span class="w">   </span><span class="nt">"properties"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">      </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
@@ -4462,7 +4489,7 @@ model-dependent vertical level coordinate.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Constraints<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>func</strong> = &lt;function validate_non_empty_string at 0x7e9cbaf438a0&gt;</p></li>
+<li><p><strong>func</strong> = &lt;function validate_non_empty_string at 0x75c447c5e560&gt;</p></li>
 </ul>
 </dd>
 <dt class="field-even">Validated by<span class="colon">:</span></dt>
@@ -4707,9 +4734,13 @@ Please check your specific project’s documentation for details.</p>
 <dt class="sig sig-object py" id="esgvoc.api.data_descriptors.Date">
 <em class="property"><span class="pre">Pydantic</span> <span class="pre">model</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">esgvoc.api.data_descriptors.</span></span><span class="sig-name descname"><span class="pre">Date</span></span><a class="reference external" href="https://github.com/ESGF/esgf-vocab/tree/main/src/esgvoc/api/data_descriptors/date.py"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#esgvoc.api.data_descriptors.Date" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <a class="reference internal" href="#esgvoc.api.data_descriptors.data_descriptor.PatternTermDataDescriptor" title="esgvoc.api.data_descriptors.data_descriptor.PatternTermDataDescriptor"><code class="xref py py-class docutils literal notranslate"><span class="pre">PatternTermDataDescriptor</span></code></a></p>
+<p>Date, defined by a regular expression</p>
+<p>The accepted date format is given by the regular expression of each term.
+See also <a class="reference internal" href="#esgvoc.api.data_descriptors.DirectoryDate" title="esgvoc.api.data_descriptors.DirectoryDate"><code class="xref py py-class docutils literal notranslate"><span class="pre">DirectoryDate</span></code></a> for the date included in data paths.</p>
 <p><details  class="autodoc_pydantic_collapsable_json">
 <summary>Show JSON schema</summary><div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">   </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Date"</span><span class="p">,</span>
+<span class="w">   </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Date, defined by a regular expression\n\nThe accepted date format is given by the regular expression of each term.\nSee also :py:class:`DirectoryDate` for the date included in data paths."</span><span class="p">,</span>
 <span class="w">   </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"object"</span><span class="p">,</span>
 <span class="w">   </span><span class="nt">"properties"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">      </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
@@ -5038,6 +5069,7 @@ land ice, ocean, ocean biogeochemistry, and sea ice.</p>
 <span class="w">      </span><span class="p">},</span>
 <span class="w">      </span><span class="nt">"ComponentType"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">         </span><span class="nt">"additionalProperties"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">         </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Type of a model component (EMD v1.0 Section 7.1)\n\nExamples: \"atmosphere\", \"ocean\", \"sea_ice\", \"land_surface\", \"AOGCM\"\n\nIdentifies the part of the Earth system (or the kind of model)\nthat a model component represents."</span><span class="p">,</span>
 <span class="w">         </span><span class="nt">"properties"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">            </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">               </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Id"</span><span class="p">,</span>
@@ -5975,7 +6007,7 @@ description=”The model components (identified by their component properties) w
 
 <dl class="py method pydantic_validator">
 <dt class="sig sig-object py" id="esgvoc.api.data_descriptors.EMDModelComponent.validate_non_empty_strings">
-<em class="property"><span class="pre">validator</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">validate_non_empty_strings</span></span><em class="autodoc_pydantic_validator_arrow property">&#160; <span class="pre">»</span>&#160; </em><em class="xref py py-obj"><span class="pre">component</span></em><em class="property"><span class="pre">,</span> </em><em class="xref py py-obj"><span class="pre">description</span></em><em class="property"><span class="pre">,</span> </em><em class="xref py py-obj"><span class="pre">family</span></em><em class="property"><span class="pre">,</span> </em><em class="xref py py-obj"><span class="pre">name</span></em><em class="property"><span class="pre">,</span> </em><em class="xref py py-obj"><span class="pre">code_base</span></em><a class="reference external" href="https://github.com/ESGF/esgf-vocab/tree/main/src/esgvoc/api/data_descriptors/EMD_models/model_component.py"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#esgvoc.api.data_descriptors.EMDModelComponent.validate_non_empty_strings" title="Link to this definition">#</a></dt>
+<em class="property"><span class="pre">validator</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">validate_non_empty_strings</span></span><em class="autodoc_pydantic_validator_arrow property">&#160; <span class="pre">»</span>&#160; </em><em class="xref py py-obj"><span class="pre">name</span></em><em class="property"><span class="pre">,</span> </em><em class="xref py py-obj"><span class="pre">family</span></em><em class="property"><span class="pre">,</span> </em><em class="xref py py-obj"><span class="pre">component</span></em><em class="property"><span class="pre">,</span> </em><em class="xref py py-obj"><span class="pre">description</span></em><em class="property"><span class="pre">,</span> </em><em class="xref py py-obj"><span class="pre">code_base</span></em><a class="reference external" href="https://github.com/ESGF/esgf-vocab/tree/main/src/esgvoc/api/data_descriptors/EMD_models/model_component.py"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#esgvoc.api.data_descriptors.EMDModelComponent.validate_non_empty_strings" title="Link to this definition">#</a></dt>
 <dd><p>Validate that string fields are not empty.</p>
 </dd></dl>
 
@@ -6542,7 +6574,7 @@ have not been resolved.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Constraints<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>func</strong> = &lt;function validate_non_empty_string at 0x7e9cbaf438a0&gt;</p></li>
+<li><p><strong>func</strong> = &lt;function validate_non_empty_string at 0x75c447c5e560&gt;</p></li>
 </ul>
 </dd>
 </dl>
@@ -6730,9 +6762,14 @@ because it does not exist (e.g. the label for data that does not have a time dim
 <dt class="sig sig-object py" id="esgvoc.api.data_descriptors.FurtherInfoUrl">
 <em class="property"><span class="pre">Pydantic</span> <span class="pre">model</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">esgvoc.api.data_descriptors.</span></span><span class="sig-name descname"><span class="pre">FurtherInfoUrl</span></span><a class="reference external" href="https://github.com/ESGF/esgf-vocab/tree/main/src/esgvoc/api/data_descriptors/further_info_url.py"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#esgvoc.api.data_descriptors.FurtherInfoUrl" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <a class="reference internal" href="#esgvoc.api.data_descriptors.data_descriptor.PatternTermDataDescriptor" title="esgvoc.api.data_descriptors.data_descriptor.PatternTermDataDescriptor"><code class="xref py py-class docutils literal notranslate"><span class="pre">PatternTermDataDescriptor</span></code></a></p>
+<p>URL of a web page giving further information about the dataset</p>
+<p>Examples: “<a class="reference external" href="https://furtherinfo.es-doc.org/CMIP6.IPSL.IPSL-CM6A-LR.historical.none.r1i1p1f1">https://furtherinfo.es-doc.org/CMIP6.IPSL.IPSL-CM6A-LR.historical.none.r1i1p1f1</a>”</p>
+<p>Defined by a regular expression,
+e.g. CMIP6 further info URLs point to the ES-DOC further info service.</p>
 <p><details  class="autodoc_pydantic_collapsable_json">
 <summary>Show JSON schema</summary><div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">   </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"FurtherInfoUrl"</span><span class="p">,</span>
+<span class="w">   </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"URL of a web page giving further information about the dataset\n\nExamples: \"https://furtherinfo.es-doc.org/CMIP6.IPSL.IPSL-CM6A-LR.historical.none.r1i1p1f1\"\n\nDefined by a regular expression,\ne.g. CMIP6 further info URLs point to the ES-DOC further info service."</span><span class="p">,</span>
 <span class="w">   </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"object"</span><span class="p">,</span>
 <span class="w">   </span><span class="nt">"properties"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">      </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
@@ -7137,7 +7174,7 @@ E.g. ‘regular_latitude_longitude’, ‘tripolar’</p>
 
 <dl class="py method pydantic_validator">
 <dt class="sig sig-object py" id="esgvoc.api.data_descriptors.Grid.empty_string_to_none">
-<em class="property"><span class="pre">validator</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">empty_string_to_none</span></span><em class="autodoc_pydantic_validator_arrow property">&#160; <span class="pre">»</span>&#160; </em><em class="xref py py-obj"><span class="pre">grid_type</span></em><em class="property"><span class="pre">,</span> </em><em class="xref py py-obj"><span class="pre">n_cells</span></em><em class="property"><span class="pre">,</span> </em><em class="xref py py-obj"><span class="pre">grid_mapping</span></em><a class="reference external" href="https://github.com/ESGF/esgf-vocab/tree/main/src/esgvoc/api/data_descriptors/grid.py"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#esgvoc.api.data_descriptors.Grid.empty_string_to_none" title="Link to this definition">#</a></dt>
+<em class="property"><span class="pre">validator</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">empty_string_to_none</span></span><em class="autodoc_pydantic_validator_arrow property">&#160; <span class="pre">»</span>&#160; </em><em class="xref py py-obj"><span class="pre">grid_mapping</span></em><em class="property"><span class="pre">,</span> </em><em class="xref py py-obj"><span class="pre">n_cells</span></em><em class="property"><span class="pre">,</span> </em><em class="xref py py-obj"><span class="pre">grid_type</span></em><a class="reference external" href="https://github.com/ESGF/esgf-vocab/tree/main/src/esgvoc/api/data_descriptors/grid.py"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#esgvoc.api.data_descriptors.Grid.empty_string_to_none" title="Link to this definition">#</a></dt>
 <dd><p>EMD uses empty strings for values which are not applicable.</p>
 </dd></dl>
 
@@ -8141,7 +8178,7 @@ have not been resolved.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Constraints<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>func</strong> = &lt;function validate_non_empty_string at 0x7e9cbaf438a0&gt;</p></li>
+<li><p><strong>func</strong> = &lt;function validate_non_empty_string at 0x75c447c5e560&gt;</p></li>
 </ul>
 </dd>
 <dt class="field-even">Validated by<span class="colon">:</span></dt>
@@ -8172,7 +8209,7 @@ have not been resolved.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Constraints<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>func</strong> = &lt;function validate_non_empty_string at 0x7e9cbaf438a0&gt;</p></li>
+<li><p><strong>func</strong> = &lt;function validate_non_empty_string at 0x75c447c5e560&gt;</p></li>
 </ul>
 </dd>
 <dt class="field-even">Validated by<span class="colon">:</span></dt>
@@ -8237,9 +8274,14 @@ have not been resolved.</p>
 <dt class="sig sig-object py" id="esgvoc.api.data_descriptors.HasAuxUnc">
 <em class="property"><span class="pre">Pydantic</span> <span class="pre">model</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">esgvoc.api.data_descriptors.</span></span><span class="sig-name descname"><span class="pre">HasAuxUnc</span></span><a class="reference external" href="https://github.com/ESGF/esgf-vocab/tree/main/src/esgvoc/api/data_descriptors/has_aux_unc.py"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#esgvoc.api.data_descriptors.HasAuxUnc" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <a class="reference internal" href="#esgvoc.api.data_descriptors.data_descriptor.PlainTermDataDescriptor" title="esgvoc.api.data_descriptors.data_descriptor.PlainTermDataDescriptor"><code class="xref py py-class docutils literal notranslate"><span class="pre">PlainTermDataDescriptor</span></code></a></p>
+<p>Whether auxiliary uncertainty information is provided with the dataset</p>
+<p>Examples: “TRUE”, “FALSE”</p>
+<p>“TRUE” when additional files containing uncertainty information are provided.
+See <a class="reference internal" href="#esgvoc.api.data_descriptors.AuxUncertaintyId" title="esgvoc.api.data_descriptors.AuxUncertaintyId"><code class="xref py py-class docutils literal notranslate"><span class="pre">AuxUncertaintyId</span></code></a> for the kind of uncertainty information.</p>
 <p><details  class="autodoc_pydantic_collapsable_json">
 <summary>Show JSON schema</summary><div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">   </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"HasAuxUnc"</span><span class="p">,</span>
+<span class="w">   </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Whether auxiliary uncertainty information is provided with the dataset\n\nExamples: \"TRUE\", \"FALSE\"\n\n\"TRUE\" when additional files containing uncertainty information are provided.\nSee :py:class:`AuxUncertaintyId` for the kind of uncertainty information."</span><span class="p">,</span>
 <span class="w">   </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"object"</span><span class="p">,</span>
 <span class="w">   </span><span class="nt">"properties"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">      </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
@@ -10480,9 +10522,13 @@ be defined as part of a horizontal computational grid.</p>
 <dt class="sig sig-object py" id="esgvoc.api.data_descriptors.HorizontalUnits">
 <em class="property"><span class="pre">Pydantic</span> <span class="pre">model</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">esgvoc.api.data_descriptors.</span></span><span class="sig-name descname"><span class="pre">HorizontalUnits</span></span><a class="reference external" href="https://github.com/ESGF/esgf-vocab/tree/main/src/esgvoc/api/data_descriptors/EMD_models/horizontal_units.py"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#esgvoc.api.data_descriptors.HorizontalUnits" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <a class="reference internal" href="#esgvoc.api.data_descriptors.data_descriptor.PlainTermDataDescriptor" title="esgvoc.api.data_descriptors.data_descriptor.PlainTermDataDescriptor"><code class="xref py py-class docutils literal notranslate"><span class="pre">PlainTermDataDescriptor</span></code></a></p>
+<p>Physical units of the horizontal resolution values</p>
+<p>Examples: “km”, “degree”</p>
+<p>Units of the x and y resolutions of <a class="reference internal" href="#esgvoc.api.data_descriptors.HorizontalGridCells" title="esgvoc.api.data_descriptors.HorizontalGridCells"><code class="xref py py-class docutils literal notranslate"><span class="pre">HorizontalGridCells</span></code></a>.</p>
 <p><details  class="autodoc_pydantic_collapsable_json">
 <summary>Show JSON schema</summary><div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">   </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"HorizontalUnits"</span><span class="p">,</span>
+<span class="w">   </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Physical units of the horizontal resolution values\n\nExamples: \"km\", \"degree\"\n\nUnits of the x and y resolutions of :py:class:`HorizontalGridCells`."</span><span class="p">,</span>
 <span class="w">   </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"object"</span><span class="p">,</span>
 <span class="w">   </span><span class="nt">"properties"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">      </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
@@ -11669,6 +11715,7 @@ dimensions reference data-coordinate terms by ID or as resolved objects.</p>
 <span class="w">      </span><span class="p">},</span>
 <span class="w">      </span><span class="nt">"Table"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">         </span><span class="nt">"additionalProperties"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">         </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Table to which a variable belongs\n\nExamples: \"Amon\", \"Omon\", \"day\", \"6hrPlev\"\n\nVariables of a data request are grouped into tables\n(also known as MIP tables or CMOR tables), mostly by realm and frequency.\nEach table lists the variables it contains."</span><span class="p">,</span>
 <span class="w">         </span><span class="nt">"properties"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">            </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">               </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Id"</span><span class="p">,</span>
@@ -11922,7 +11969,7 @@ dimensions reference data-coordinate terms by ID or as resolved objects.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Constraints<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>func</strong> = &lt;function validate_non_empty_string at 0x7e9cbaf438a0&gt;</p></li>
+<li><p><strong>func</strong> = &lt;function validate_non_empty_string at 0x75c447c5e560&gt;</p></li>
 </ul>
 </dd>
 <dt class="field-even">Validated by<span class="colon">:</span></dt>
@@ -11993,7 +12040,7 @@ project retains a more specific or historical definition.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Constraints<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>func</strong> = &lt;function validate_non_empty_string at 0x7e9cbaf438a0&gt;</p></li>
+<li><p><strong>func</strong> = &lt;function validate_non_empty_string at 0x75c447c5e560&gt;</p></li>
 </ul>
 </dd>
 <dt class="field-even">Validated by<span class="colon">:</span></dt>
@@ -12209,7 +12256,7 @@ may retain a different historical output name.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Constraints<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>func</strong> = &lt;function validate_non_empty_string at 0x7e9cbaf438a0&gt;</p></li>
+<li><p><strong>func</strong> = &lt;function validate_non_empty_string at 0x75c447c5e560&gt;</p></li>
 </ul>
 </dd>
 <dt class="field-even">Validated by<span class="colon">:</span></dt>
@@ -12372,7 +12419,7 @@ resolved.</p>
 
 <dl class="py method pydantic_validator">
 <dt class="sig sig-object py" id="esgvoc.api.data_descriptors.KnownBrandedVariable.normalize_list_metadata">
-<em class="property"><span class="pre">validator</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">normalize_list_metadata</span></span><em class="autodoc_pydantic_validator_arrow property">&#160; <span class="pre">»</span>&#160; </em><em class="xref py py-obj"><span class="pre">cell_measures</span></em><em class="property"><span class="pre">,</span> </em><em class="xref py py-obj"><span class="pre">realm</span></em><em class="property"><span class="pre">,</span> </em><em class="xref py py-obj"><span class="pre">long_name</span></em><em class="property"><span class="pre">,</span> </em><em class="xref py py-obj"><span class="pre">cell_methods</span></em><a class="reference external" href="https://github.com/ESGF/esgf-vocab/tree/main/src/esgvoc/api/data_descriptors/known_branded_variable.py"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#esgvoc.api.data_descriptors.KnownBrandedVariable.normalize_list_metadata" title="Link to this definition">#</a></dt>
+<em class="property"><span class="pre">validator</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">normalize_list_metadata</span></span><em class="autodoc_pydantic_validator_arrow property">&#160; <span class="pre">»</span>&#160; </em><em class="xref py py-obj"><span class="pre">long_name</span></em><em class="property"><span class="pre">,</span> </em><em class="xref py py-obj"><span class="pre">cell_methods</span></em><em class="property"><span class="pre">,</span> </em><em class="xref py py-obj"><span class="pre">cell_measures</span></em><em class="property"><span class="pre">,</span> </em><em class="xref py py-obj"><span class="pre">realm</span></em><a class="reference external" href="https://github.com/ESGF/esgf-vocab/tree/main/src/esgvoc/api/data_descriptors/known_branded_variable.py"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#esgvoc.api.data_descriptors.KnownBrandedVariable.normalize_list_metadata" title="Link to this definition">#</a></dt>
 <dd><p>Preserve compatibility with records that use a single scalar value.</p>
 </dd></dl>
 
@@ -12396,7 +12443,7 @@ resolved.</p>
 
 <dl class="py method pydantic_validator">
 <dt class="sig sig-object py" id="esgvoc.api.data_descriptors.KnownBrandedVariable.validate_optional_metadata_lists">
-<em class="property"><span class="pre">validator</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">validate_optional_metadata_lists</span></span><em class="autodoc_pydantic_validator_arrow property">&#160; <span class="pre">»</span>&#160; </em><em class="xref py py-obj"><span class="pre">cell_methods</span></em><em class="property"><span class="pre">,</span> </em><em class="xref py py-obj"><span class="pre">long_name</span></em><em class="property"><span class="pre">,</span> </em><em class="xref py py-obj"><span class="pre">realm</span></em><em class="property"><span class="pre">,</span> </em><em class="xref py py-obj"><span class="pre">cell_measures</span></em><em class="property"><span class="pre">,</span> </em><em class="xref py py-obj"><span class="pre">comment</span></em><a class="reference external" href="https://github.com/ESGF/esgf-vocab/tree/main/src/esgvoc/api/data_descriptors/known_branded_variable.py"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#esgvoc.api.data_descriptors.KnownBrandedVariable.validate_optional_metadata_lists" title="Link to this definition">#</a></dt>
+<em class="property"><span class="pre">validator</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">validate_optional_metadata_lists</span></span><em class="autodoc_pydantic_validator_arrow property">&#160; <span class="pre">»</span>&#160; </em><em class="xref py py-obj"><span class="pre">comment</span></em><em class="property"><span class="pre">,</span> </em><em class="xref py py-obj"><span class="pre">cell_methods</span></em><em class="property"><span class="pre">,</span> </em><em class="xref py py-obj"><span class="pre">realm</span></em><em class="property"><span class="pre">,</span> </em><em class="xref py py-obj"><span class="pre">long_name</span></em><em class="property"><span class="pre">,</span> </em><em class="xref py py-obj"><span class="pre">cell_measures</span></em><a class="reference external" href="https://github.com/ESGF/esgf-vocab/tree/main/src/esgvoc/api/data_descriptors/known_branded_variable.py"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#esgvoc.api.data_descriptors.KnownBrandedVariable.validate_optional_metadata_lists" title="Link to this definition">#</a></dt>
 <dd><p>Represent absent optional metadata with <code class="docutils literal notranslate"><span class="pre">None</span></code>, not an empty list.</p>
 </dd></dl>
 
@@ -13025,6 +13072,7 @@ This difference can be identified using the MIP era data descriptor.</p>
 <span class="w">      </span><span class="p">},</span>
 <span class="w">      </span><span class="nt">"Calendar"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">         </span><span class="nt">"additionalProperties"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">         </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Calendar defining which dates are permitted (EMD v1.0 Section 7.2)\n\nExamples: \"standard\", \"proleptic_gregorian\", \"noleap\", \"360_day\"\n\nThe calendars are the ones defined by the CF conventions."</span><span class="p">,</span>
 <span class="w">         </span><span class="nt">"properties"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">            </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">               </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Id"</span><span class="p">,</span>
@@ -13084,6 +13132,7 @@ This difference can be identified using the MIP era data descriptor.</p>
 <span class="w">      </span><span class="p">},</span>
 <span class="w">      </span><span class="nt">"ComponentType"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">         </span><span class="nt">"additionalProperties"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">         </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Type of a model component (EMD v1.0 Section 7.1)\n\nExamples: \"atmosphere\", \"ocean\", \"sea_ice\", \"land_surface\", \"AOGCM\"\n\nIdentifies the part of the Earth system (or the kind of model)\nthat a model component represents."</span><span class="p">,</span>
 <span class="w">         </span><span class="nt">"properties"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">            </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">               </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Id"</span><span class="p">,</span>
@@ -14262,7 +14311,7 @@ This difference can be identified using the MIP era data descriptor.</p>
 
 <dl class="py method pydantic_validator">
 <dt class="sig sig-object py" id="esgvoc.api.data_descriptors.Model.validate_component_lists">
-<em class="property"><span class="pre">validator</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">validate_component_lists</span></span><em class="autodoc_pydantic_validator_arrow property">&#160; <span class="pre">»</span>&#160; </em><em class="xref py py-obj"><span class="pre">prescribed_components</span></em><em class="property"><span class="pre">,</span> </em><em class="xref py py-obj"><span class="pre">dynamic_components</span></em><em class="property"><span class="pre">,</span> </em><em class="xref py py-obj"><span class="pre">omitted_components</span></em><a class="reference external" href="https://github.com/ESGF/esgf-vocab/tree/main/src/esgvoc/api/data_descriptors/EMD_models/model.py"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#esgvoc.api.data_descriptors.Model.validate_component_lists" title="Link to this definition">#</a></dt>
+<em class="property"><span class="pre">validator</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">validate_component_lists</span></span><em class="autodoc_pydantic_validator_arrow property">&#160; <span class="pre">»</span>&#160; </em><em class="xref py py-obj"><span class="pre">dynamic_components</span></em><em class="property"><span class="pre">,</span> </em><em class="xref py py-obj"><span class="pre">omitted_components</span></em><em class="property"><span class="pre">,</span> </em><em class="xref py py-obj"><span class="pre">prescribed_components</span></em><a class="reference external" href="https://github.com/ESGF/esgf-vocab/tree/main/src/esgvoc/api/data_descriptors/EMD_models/model.py"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#esgvoc.api.data_descriptors.Model.validate_component_lists" title="Link to this definition">#</a></dt>
 <dd><p>Validate component lists contain valid strings or ComponentType objects.</p>
 </dd></dl>
 
@@ -14292,7 +14341,7 @@ This difference can be identified using the MIP era data descriptor.</p>
 
 <dl class="py method pydantic_validator">
 <dt class="sig sig-object py" id="esgvoc.api.data_descriptors.Model.validate_non_empty_strings">
-<em class="property"><span class="pre">validator</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">validate_non_empty_strings</span></span><em class="autodoc_pydantic_validator_arrow property">&#160; <span class="pre">»</span>&#160; </em><em class="xref py py-obj"><span class="pre">description</span></em><em class="property"><span class="pre">,</span> </em><em class="xref py py-obj"><span class="pre">name</span></em><em class="property"><span class="pre">,</span> </em><em class="xref py py-obj"><span class="pre">family</span></em><a class="reference external" href="https://github.com/ESGF/esgf-vocab/tree/main/src/esgvoc/api/data_descriptors/EMD_models/model.py"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#esgvoc.api.data_descriptors.Model.validate_non_empty_strings" title="Link to this definition">#</a></dt>
+<em class="property"><span class="pre">validator</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">validate_non_empty_strings</span></span><em class="autodoc_pydantic_validator_arrow property">&#160; <span class="pre">»</span>&#160; </em><em class="xref py py-obj"><span class="pre">name</span></em><em class="property"><span class="pre">,</span> </em><em class="xref py py-obj"><span class="pre">description</span></em><em class="property"><span class="pre">,</span> </em><em class="xref py py-obj"><span class="pre">family</span></em><a class="reference external" href="https://github.com/ESGF/esgf-vocab/tree/main/src/esgvoc/api/data_descriptors/EMD_models/model.py"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#esgvoc.api.data_descriptors.Model.validate_non_empty_strings" title="Link to this definition">#</a></dt>
 <dd><p>Validate that string fields are not empty.</p>
 </dd></dl>
 
@@ -15203,7 +15252,7 @@ values whose standard name is <code class="docutils literal notranslate"><span c
 <dl class="field-list simple">
 <dt class="field-odd">Constraints<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>func</strong> = &lt;function validate_non_empty_string at 0x7e9cbaf438a0&gt;</p></li>
+<li><p><strong>func</strong> = &lt;function validate_non_empty_string at 0x75c447c5e560&gt;</p></li>
 </ul>
 </dd>
 <dt class="field-even">Validated by<span class="colon">:</span></dt>
@@ -15588,9 +15637,15 @@ not applicable.</p>
 <dt class="sig sig-object py" id="esgvoc.api.data_descriptors.ObsType">
 <em class="property"><span class="pre">Pydantic</span> <span class="pre">model</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">esgvoc.api.data_descriptors.</span></span><span class="sig-name descname"><span class="pre">ObsType</span></span><a class="reference external" href="https://github.com/ESGF/esgf-vocab/tree/main/src/esgvoc/api/data_descriptors/obs_type.py"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#esgvoc.api.data_descriptors.ObsType" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <a class="reference internal" href="#esgvoc.api.data_descriptors.data_descriptor.PlainTermDataDescriptor" title="esgvoc.api.data_descriptors.data_descriptor.PlainTermDataDescriptor"><code class="xref py py-class docutils literal notranslate"><span class="pre">PlainTermDataDescriptor</span></code></a></p>
+<p>Type of observational dataset</p>
+<p>Examples: “insitu”, “gridded_insitu”, “satellite_retrieval”, “reanalysis”</p>
+<p>Describes how an observational dataset was produced
+(e.g. site measurements, gridded in-situ measurements, satellite retrievals, reanalysis).
+Used by observational projects such as obs4MIPs.</p>
 <p><details  class="autodoc_pydantic_collapsable_json">
 <summary>Show JSON schema</summary><div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">   </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ObsType"</span><span class="p">,</span>
+<span class="w">   </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Type of observational dataset\n\nExamples: \"insitu\", \"gridded_insitu\", \"satellite_retrieval\", \"reanalysis\"\n\nDescribes how an observational dataset was produced\n(e.g. site measurements, gridded in-situ measurements, satellite retrievals, reanalysis).\nUsed by observational projects such as obs4MIPs."</span><span class="p">,</span>
 <span class="w">   </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"object"</span><span class="p">,</span>
 <span class="w">   </span><span class="nt">"properties"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">      </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
@@ -16246,9 +16301,14 @@ rather an approximate labelling.</p>
 <dt class="sig sig-object py" id="esgvoc.api.data_descriptors.PublicationStatus">
 <em class="property"><span class="pre">Pydantic</span> <span class="pre">model</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">esgvoc.api.data_descriptors.</span></span><span class="sig-name descname"><span class="pre">PublicationStatus</span></span><a class="reference external" href="https://github.com/ESGF/esgf-vocab/tree/main/src/esgvoc/api/data_descriptors/publication_status.py"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#esgvoc.api.data_descriptors.PublicationStatus" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <a class="reference internal" href="#esgvoc.api.data_descriptors.data_descriptor.PlainTermDataDescriptor" title="esgvoc.api.data_descriptors.data_descriptor.PlainTermDataDescriptor"><code class="xref py py-class docutils literal notranslate"><span class="pre">PlainTermDataDescriptor</span></code></a></p>
+<p>Publication status of a dataset on ESGF</p>
+<p>Examples: “published”, “in_publishing_queue”, “retracted”, “abandoned”</p>
+<p>Tracks the life cycle of a dataset,
+from its registration to its publication (or retraction).</p>
 <p><details  class="autodoc_pydantic_collapsable_json">
 <summary>Show JSON schema</summary><div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">   </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"PublicationStatus"</span><span class="p">,</span>
+<span class="w">   </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Publication status of a dataset on ESGF\n\nExamples: \"published\", \"in_publishing_queue\", \"retracted\", \"abandoned\"\n\nTracks the life cycle of a dataset,\nfrom its registration to its publication (or retraction)."</span><span class="p">,</span>
 <span class="w">   </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"object"</span><span class="p">,</span>
 <span class="w">   </span><span class="nt">"properties"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">      </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
@@ -16683,9 +16743,14 @@ E.g. <a class="reference external" href="https://doi.org/10.1029/2021MS002520">h
 <dt class="sig sig-object py" id="esgvoc.api.data_descriptors.Regex">
 <em class="property"><span class="pre">Pydantic</span> <span class="pre">model</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">esgvoc.api.data_descriptors.</span></span><span class="sig-name descname"><span class="pre">Regex</span></span><a class="reference external" href="https://github.com/ESGF/esgf-vocab/tree/main/src/esgvoc/api/data_descriptors/regex.py"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#esgvoc.api.data_descriptors.Regex" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <a class="reference internal" href="#esgvoc.api.data_descriptors.data_descriptor.PatternTermDataDescriptor" title="esgvoc.api.data_descriptors.data_descriptor.PatternTermDataDescriptor"><code class="xref py py-class docutils literal notranslate"><span class="pre">PatternTermDataDescriptor</span></code></a></p>
+<p>Generic term defined by a regular expression</p>
+<p>Examples: “cc_by_4.0”, “cmip6-terms-of-use”, “time_unit”, “freetext”</p>
+<p>Used by projects for values that are not taken from a closed list
+but must match a pattern (e.g. license statements, time units, free text).</p>
 <p><details  class="autodoc_pydantic_collapsable_json">
 <summary>Show JSON schema</summary><div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">   </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Regex"</span><span class="p">,</span>
+<span class="w">   </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Generic term defined by a regular expression\n\nExamples: \"cc_by_4.0\", \"cmip6-terms-of-use\", \"time_unit\", \"freetext\"\n\nUsed by projects for values that are not taken from a closed list\nbut must match a pattern (e.g. license statements, time units, free text)."</span><span class="p">,</span>
 <span class="w">   </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"object"</span><span class="p">,</span>
 <span class="w">   </span><span class="nt">"properties"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">      </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
@@ -16896,9 +16961,16 @@ and is not precisely defined.</p>
 <dt class="sig sig-object py" id="esgvoc.api.data_descriptors.Resolution">
 <em class="property"><span class="pre">Pydantic</span> <span class="pre">model</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">esgvoc.api.data_descriptors.</span></span><span class="sig-name descname"><span class="pre">Resolution</span></span><a class="reference external" href="https://github.com/ESGF/esgf-vocab/tree/main/src/esgvoc/api/data_descriptors/resolution.py"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#esgvoc.api.data_descriptors.Resolution" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <a class="reference internal" href="#esgvoc.api.data_descriptors.data_descriptor.PlainTermDataDescriptor" title="esgvoc.api.data_descriptors.data_descriptor.PlainTermDataDescriptor"><code class="xref py py-class docutils literal notranslate"><span class="pre">PlainTermDataDescriptor</span></code></a></p>
+<p>Approximate horizontal resolution, expressed as a value and a unit</p>
+<p>Examples: “0.5 km”, “100 km”, “1000 km”</p>
+<p>Projects use these terms for the nominal resolution of a dataset
+(e.g. the <code class="docutils literal notranslate"><span class="pre">nominal_resolution</span></code> collection of CMIP6 and CMIP7).
+Every resolution defines a value and a unit,
+except the “none” term, used when a resolution is not applicable.</p>
 <p><details  class="autodoc_pydantic_collapsable_json">
 <summary>Show JSON schema</summary><div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">   </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Resolution"</span><span class="p">,</span>
+<span class="w">   </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Approximate horizontal resolution, expressed as a value and a unit\n\nExamples: \"0.5 km\", \"100 km\", \"1000 km\"\n\nProjects use these terms for the nominal resolution of a dataset\n(e.g. the ``nominal_resolution`` collection of CMIP6 and CMIP7).\nEvery resolution defines a value and a unit,\nexcept the \"none\" term, used when a resolution is not applicable."</span><span class="p">,</span>
 <span class="w">   </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"object"</span><span class="p">,</span>
 <span class="w">   </span><span class="nt">"properties"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">      </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
@@ -17085,9 +17157,14 @@ and is not precisely defined.</p>
 <dt class="sig sig-object py" id="esgvoc.api.data_descriptors.SiteId">
 <em class="property"><span class="pre">Pydantic</span> <span class="pre">model</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">esgvoc.api.data_descriptors.</span></span><span class="sig-name descname"><span class="pre">SiteId</span></span><a class="reference external" href="https://github.com/ESGF/esgf-vocab/tree/main/src/esgvoc/api/data_descriptors/site_id.py"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#esgvoc.api.data_descriptors.SiteId" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <a class="reference internal" href="#esgvoc.api.data_descriptors.data_descriptor.PlainTermDataDescriptor" title="esgvoc.api.data_descriptors.data_descriptor.PlainTermDataDescriptor"><code class="xref py py-class docutils literal notranslate"><span class="pre">PlainTermDataDescriptor</span></code></a></p>
+<p>Identifier of an observation site</p>
+<p>Examples: “AR-SLu”, “AT-Neu”, “AT-WegenerNet-001”</p>
+<p>Used for site (in-situ) data.
+Each site also gives its location and coordinates (latitude, longitude).</p>
 <p><details  class="autodoc_pydantic_collapsable_json">
 <summary>Show JSON schema</summary><div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">   </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"SiteId"</span><span class="p">,</span>
+<span class="w">   </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Identifier of an observation site\n\nExamples: \"AR-SLu\", \"AT-Neu\", \"AT-WegenerNet-001\"\n\nUsed for site (in-situ) data.\nEach site also gives its location and coordinates (latitude, longitude)."</span><span class="p">,</span>
 <span class="w">   </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"object"</span><span class="p">,</span>
 <span class="w">   </span><span class="nt">"properties"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">      </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
@@ -17168,9 +17245,12 @@ and is not precisely defined.</p>
 <dt class="sig sig-object py" id="esgvoc.api.data_descriptors.SiteLocation">
 <em class="property"><span class="pre">Pydantic</span> <span class="pre">model</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">esgvoc.api.data_descriptors.</span></span><span class="sig-name descname"><span class="pre">SiteLocation</span></span><a class="reference external" href="https://github.com/ESGF/esgf-vocab/tree/main/src/esgvoc/api/data_descriptors/site_location.py"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#esgvoc.api.data_descriptors.SiteLocation" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <a class="reference internal" href="#esgvoc.api.data_descriptors.data_descriptor.PlainTermDataDescriptor" title="esgvoc.api.data_descriptors.data_descriptor.PlainTermDataDescriptor"><code class="xref py py-class docutils literal notranslate"><span class="pre">PlainTermDataDescriptor</span></code></a></p>
+<p>Location of the observation site(s) of the dataset</p>
+<p>Examples: “collection”</p>
 <p><details  class="autodoc_pydantic_collapsable_json">
 <summary>Show JSON schema</summary><div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">   </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"SiteLocation"</span><span class="p">,</span>
+<span class="w">   </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Location of the observation site(s) of the dataset\n\nExamples: \"collection\""</span><span class="p">,</span>
 <span class="w">   </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"object"</span><span class="p">,</span>
 <span class="w">   </span><span class="nt">"properties"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">      </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
@@ -17251,9 +17331,15 @@ and is not precisely defined.</p>
 <dt class="sig sig-object py" id="esgvoc.api.data_descriptors.SourceType">
 <em class="property"><span class="pre">Pydantic</span> <span class="pre">model</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">esgvoc.api.data_descriptors.</span></span><span class="sig-name descname"><span class="pre">SourceType</span></span><a class="reference external" href="https://github.com/ESGF/esgf-vocab/tree/main/src/esgvoc/api/data_descriptors/source_type.py"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#esgvoc.api.data_descriptors.SourceType" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <a class="reference internal" href="#esgvoc.api.data_descriptors.data_descriptor.PlainTermDataDescriptor" title="esgvoc.api.data_descriptors.data_descriptor.PlainTermDataDescriptor"><code class="xref py py-class docutils literal notranslate"><span class="pre">PlainTermDataDescriptor</span></code></a></p>
+<p>Type of model configuration used to produce the dataset</p>
+<p>Examples: “AOGCM”, “AGCM”, “AER”, “BGC”, “CHEM”</p>
+<p>The terms identify the model components that were active in the simulation
+(e.g. a coupled atmosphere-ocean model, interactive aerosols, biogeochemistry).
+A dataset can combine several source types (e.g. “AOGCM AER BGC”).</p>
 <p><details  class="autodoc_pydantic_collapsable_json">
 <summary>Show JSON schema</summary><div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">   </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"SourceType"</span><span class="p">,</span>
+<span class="w">   </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Type of model configuration used to produce the dataset\n\nExamples: \"AOGCM\", \"AGCM\", \"AER\", \"BGC\", \"CHEM\"\n\nThe terms identify the model components that were active in the simulation\n(e.g. a coupled atmosphere-ocean model, interactive aerosols, biogeochemistry).\nA dataset can combine several source types (e.g. \"AOGCM AER BGC\")."</span><span class="p">,</span>
 <span class="w">   </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"object"</span><span class="p">,</span>
 <span class="w">   </span><span class="nt">"properties"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">      </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
@@ -17334,9 +17420,16 @@ and is not precisely defined.</p>
 <dt class="sig sig-object py" id="esgvoc.api.data_descriptors.SubExperiment">
 <em class="property"><span class="pre">Pydantic</span> <span class="pre">model</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">esgvoc.api.data_descriptors.</span></span><span class="sig-name descname"><span class="pre">SubExperiment</span></span><a class="reference external" href="https://github.com/ESGF/esgf-vocab/tree/main/src/esgvoc/api/data_descriptors/sub_experiment.py"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#esgvoc.api.data_descriptors.SubExperiment" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <a class="reference internal" href="#esgvoc.api.data_descriptors.data_descriptor.PlainTermDataDescriptor" title="esgvoc.api.data_descriptors.data_descriptor.PlainTermDataDescriptor"><code class="xref py py-class docutils literal notranslate"><span class="pre">PlainTermDataDescriptor</span></code></a></p>
+<p>Sub-experiment of an experiment</p>
+<p>Examples: “none”, “s1960”, “s2015”</p>
+<p>Mostly used by decadal prediction experiments,
+where the sub-experiment identifies the initialisation date
+(e.g. “s1960” means initialised near the end of year 1960).
+“none” is used when the <code class="xref py py-class docutils literal notranslate"><span class="pre">Experiment</span></code> has no sub-experiments.</p>
 <p><details  class="autodoc_pydantic_collapsable_json">
 <summary>Show JSON schema</summary><div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">   </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"SubExperiment"</span><span class="p">,</span>
+<span class="w">   </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Sub-experiment of an experiment\n\nExamples: \"none\", \"s1960\", \"s2015\"\n\nMostly used by decadal prediction experiments,\nwhere the sub-experiment identifies the initialisation date\n(e.g. \"s1960\" means initialised near the end of year 1960).\n\"none\" is used when the :py:class:`Experiment` has no sub-experiments."</span><span class="p">,</span>
 <span class="w">   </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"object"</span><span class="p">,</span>
 <span class="w">   </span><span class="nt">"properties"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">      </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
@@ -17417,9 +17510,15 @@ and is not precisely defined.</p>
 <dt class="sig sig-object py" id="esgvoc.api.data_descriptors.Table">
 <em class="property"><span class="pre">Pydantic</span> <span class="pre">model</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">esgvoc.api.data_descriptors.</span></span><span class="sig-name descname"><span class="pre">Table</span></span><a class="reference external" href="https://github.com/ESGF/esgf-vocab/tree/main/src/esgvoc/api/data_descriptors/table.py"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#esgvoc.api.data_descriptors.Table" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <a class="reference internal" href="#esgvoc.api.data_descriptors.data_descriptor.PlainTermDataDescriptor" title="esgvoc.api.data_descriptors.data_descriptor.PlainTermDataDescriptor"><code class="xref py py-class docutils literal notranslate"><span class="pre">PlainTermDataDescriptor</span></code></a></p>
+<p>Table to which a variable belongs</p>
+<p>Examples: “Amon”, “Omon”, “day”, “6hrPlev”</p>
+<p>Variables of a data request are grouped into tables
+(also known as MIP tables or CMOR tables), mostly by realm and frequency.
+Each table lists the variables it contains.</p>
 <p><details  class="autodoc_pydantic_collapsable_json">
 <summary>Show JSON schema</summary><div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">   </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Table"</span><span class="p">,</span>
+<span class="w">   </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Table to which a variable belongs\n\nExamples: \"Amon\", \"Omon\", \"day\", \"6hrPlev\"\n\nVariables of a data request are grouped into tables\n(also known as MIP tables or CMOR tables), mostly by realm and frequency.\nEach table lists the variables it contains."</span><span class="p">,</span>
 <span class="w">   </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"object"</span><span class="p">,</span>
 <span class="w">   </span><span class="nt">"properties"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">      </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
@@ -17989,9 +18088,12 @@ This coupling is not captured within the CVs.
 <dt class="sig sig-object py" id="esgvoc.api.data_descriptors.Title">
 <em class="property"><span class="pre">Pydantic</span> <span class="pre">model</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">esgvoc.api.data_descriptors.</span></span><span class="sig-name descname"><span class="pre">Title</span></span><a class="reference external" href="https://github.com/ESGF/esgf-vocab/tree/main/src/esgvoc/api/data_descriptors/title.py"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#esgvoc.api.data_descriptors.Title" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <a class="reference internal" href="#esgvoc.api.data_descriptors.data_descriptor.PatternTermDataDescriptor" title="esgvoc.api.data_descriptors.data_descriptor.PatternTermDataDescriptor"><code class="xref py py-class docutils literal notranslate"><span class="pre">PatternTermDataDescriptor</span></code></a></p>
+<p>Short title of the dataset</p>
+<p>Free text.</p>
 <p><details  class="autodoc_pydantic_collapsable_json">
 <summary>Show JSON schema</summary><div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">   </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Title"</span><span class="p">,</span>
+<span class="w">   </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Short title of the dataset\n\nFree text."</span><span class="p">,</span>
 <span class="w">   </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"object"</span><span class="p">,</span>
 <span class="w">   </span><span class="nt">"properties"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">      </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
@@ -18909,9 +19011,14 @@ the variant label is usually composed of the following components:</p>
 <dt class="sig sig-object py" id="esgvoc.api.data_descriptors.VerticalCoordinate">
 <em class="property"><span class="pre">Pydantic</span> <span class="pre">model</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">esgvoc.api.data_descriptors.</span></span><span class="sig-name descname"><span class="pre">VerticalCoordinate</span></span><a class="reference external" href="https://github.com/ESGF/esgf-vocab/tree/main/src/esgvoc/api/data_descriptors/EMD_models/vertical_coordinate.py"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#esgvoc.api.data_descriptors.VerticalCoordinate" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <a class="reference internal" href="#esgvoc.api.data_descriptors.data_descriptor.PlainTermDataDescriptor" title="esgvoc.api.data_descriptors.data_descriptor.PlainTermDataDescriptor"><code class="xref py py-class docutils literal notranslate"><span class="pre">PlainTermDataDescriptor</span></code></a></p>
+<p>Coordinate type of a vertical grid (EMD v1.0 Section 7.11)</p>
+<p>Examples: “air_pressure”, “height”, “depth”, “atmosphere_hybrid_sigma_pressure_coordinate”</p>
+<p>The coordinate types are CF standard names
+(or CF parametric vertical coordinates), except “z*”.</p>
 <p><details  class="autodoc_pydantic_collapsable_json">
 <summary>Show JSON schema</summary><div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">   </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"VerticalCoordinate"</span><span class="p">,</span>
+<span class="w">   </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Coordinate type of a vertical grid (EMD v1.0 Section 7.11)\n\nExamples: \"air_pressure\", \"height\", \"depth\", \"atmosphere_hybrid_sigma_pressure_coordinate\"\n\nThe coordinate types are CF standard names\n(or CF parametric vertical coordinates), except \"z*\"."</span><span class="p">,</span>
 <span class="w">   </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"object"</span><span class="p">,</span>
 <span class="w">   </span><span class="nt">"properties"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">      </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
