@@ -4,6 +4,17 @@ from esgvoc.api.data_descriptors.data_descriptor import PlainTermDataDescriptor
 
 
 class Resolution(PlainTermDataDescriptor):
+    """
+    Approximate horizontal resolution, expressed as a value and a unit
+
+    Examples: "0.5 km", "100 km", "1000 km"
+
+    Projects use these terms for the nominal resolution of a dataset
+    (e.g. the ``nominal_resolution`` collection of CMIP6 and CMIP7).
+    Every resolution defines a value and a unit,
+    except the "none" term, used when a resolution is not applicable.
+    """
+
     value: str | None = None
     name: str
     unit: str | None = None
